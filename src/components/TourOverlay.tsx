@@ -339,7 +339,7 @@ function computeStepModeGeometry(
 
 export function TourOverlay({ isOpen, onClose }: TourOverlayProps) {
   const maskId = useId();
-  const [mode, setMode] = useState<'all' | 'step'>('all');
+  const [mode, setMode] = useState<'all' | 'step'>('step');
   const [stepIndex, setStepIndex] = useState(0);
   const [rects, setRects] = useState<Record<string, RectBox>>({});
   const [viewport, setViewport] = useState({ width: 1280, height: 800 });
