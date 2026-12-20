@@ -4,6 +4,7 @@ import { DataFlowBridge, type ApiTransmission } from './components/DataFlowBridg
 import { GuideBanner } from './components/GuideBanner';
 import { Header } from './components/Header';
 import { PreviewAndDbPanel } from './components/PreviewAndDbPanel';
+import { StartScreen } from './components/StartScreen';
 import { TourOverlay } from './components/TourOverlay';
 import {
   DEFAULT_LAYOUT,
@@ -68,6 +69,7 @@ export function App() {
   const [likePulseKey, setLikePulseKey] = useState<number>(0);
   const [guestbook, setGuestbook] = useState<GuestbookEntry[]>(loadInitialGuestbook);
   const [resetCount, setResetCount] = useState<number>(0);
+  const [hasStarted, setHasStarted] = useState<boolean>(false);
   const [showTour, setShowTour] = useState<boolean>(true);
 
   const [transmission, setTransmission] = useState<ApiTransmission | null>(null);
@@ -139,6 +141,7 @@ export function App() {
     setGuestbook(INITIAL_GUESTBOOK);
     setResetCount((prev) => prev + 1);
     setTransmission(null);
+    setHasStarted(false);
     setShowTour(true);
     try {
       localStorage.setItem(STORAGE_KEYS.LIKES, String(DEFAULT_LIKES));
@@ -177,6 +180,15 @@ export function App() {
       }
     };
   }, [handleReset]);
+
+  const handleStart = (withTour: boolean) => {
+    setHasStarted(true);
+    setShowTour(withTour);
+  };
+
+  if (!hasStarted) {
+    return <StartScreen onStart={handleStart} />;
+  }
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-50 text-slate-900">
