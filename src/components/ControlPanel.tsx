@@ -68,7 +68,7 @@ export function ControlPanel({
           </h2>
         </div>
 
-        <div className="my-3 flex flex-col gap-4">
+        <div data-tour="frontend-controls" className="my-3 flex flex-col gap-4">
           {/* 테마 컬러 선택 */}
           <div>
             <label className="mb-2 flex items-center gap-1.5 text-sm font-bold text-slate-700">
@@ -184,7 +184,10 @@ export function ControlPanel({
         </div>
 
         {/* 실시간 코드 뷰어 박스 */}
-        <div className="rounded-xl bg-slate-900 px-4 py-3 text-slate-100">
+        <div
+          data-tour="code-viewer"
+          className="rounded-xl bg-slate-900 px-4 py-3 text-slate-100"
+        >
           <div className="mb-1 flex items-center gap-1.5 font-mono text-xs font-semibold text-sky-400">
             <Code className="h-3.5 w-3.5" />
             <span>실시간 CSS / HTML</span>
@@ -210,7 +213,10 @@ export function ControlPanel({
       </div>
 
       {/* 2. Backend API 통신 체험기 */}
-      <div className="shrink-0 rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm">
+      <div
+        data-tour="backend-controls"
+        className="shrink-0 rounded-2xl border border-emerald-200/90 bg-white p-5 shadow-sm"
+      >
         <div className="mb-3.5 flex items-center gap-3">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
             <Server className="h-5 w-5" />

@@ -1,10 +1,11 @@
-import { Code2, RotateCcw } from 'lucide-react';
+import { Code2, HelpCircle, RotateCcw } from 'lucide-react';
 
 interface HeaderProps {
   onReset: () => void;
+  onOpenTour: () => void;
 }
 
-export function Header({ onReset }: HeaderProps) {
+export function Header({ onReset, onOpenTour }: HeaderProps) {
   return (
     <header className="flex items-center justify-between border-b border-slate-200 bg-white px-8 py-3.5 shadow-xs shrink-0">
       {/* Left: Logo & Current Booth Badge */}
@@ -22,15 +23,27 @@ export function Header({ onReset }: HeaderProps) {
         </span>
       </div>
 
-      {/* Right: Reset Button */}
-      <button
-        type="button"
-        onClick={onReset}
-        className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-5 py-2.5 text-base font-bold text-white shadow-sm transition-all duration-150 hover:from-red-600 hover:to-orange-600 active:scale-95 cursor-pointer"
-      >
-        <RotateCcw className="h-5 w-5" />
-        <span>처음으로 (Reset)</span>
-      </button>
+      {/* Right: Guide & Reset Buttons */}
+      <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={onOpenTour}
+          className="flex items-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-bold text-blue-700 transition-all duration-150 hover:bg-blue-100 active:scale-95 cursor-pointer"
+        >
+          <HelpCircle className="h-4 w-4" />
+          <span>화면 안내</span>
+        </button>
+
+        <button
+          type="button"
+          data-tour="reset-btn"
+          onClick={onReset}
+          className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-5 py-2.5 text-base font-bold text-white shadow-sm transition-all duration-150 hover:from-red-600 hover:to-orange-600 active:scale-95 cursor-pointer"
+        >
+          <RotateCcw className="h-5 w-5" />
+          <span>처음으로 (Reset)</span>
+        </button>
+      </div>
     </header>
   );
 }

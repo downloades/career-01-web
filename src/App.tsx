@@ -4,6 +4,7 @@ import { DataFlowBridge, type ApiTransmission } from './components/DataFlowBridg
 import { GuideBanner } from './components/GuideBanner';
 import { Header } from './components/Header';
 import { PreviewAndDbPanel } from './components/PreviewAndDbPanel';
+import { TourOverlay } from './components/TourOverlay';
 import {
   DEFAULT_LAYOUT,
   DEFAULT_LIKES,
@@ -67,6 +68,7 @@ export function App() {
   const [likePulseKey, setLikePulseKey] = useState<number>(0);
   const [guestbook, setGuestbook] = useState<GuestbookEntry[]>(loadInitialGuestbook);
   const [resetCount, setResetCount] = useState<number>(0);
+  const [showTour, setShowTour] = useState<boolean>(true);
 
   const [transmission, setTransmission] = useState<ApiTransmission | null>(null);
   const timerRef = useRef<number | null>(null);
@@ -137,6 +139,7 @@ export function App() {
     setGuestbook(INITIAL_GUESTBOOK);
     setResetCount((prev) => prev + 1);
     setTransmission(null);
+    setShowTour(true);
     try {
       localStorage.setItem(STORAGE_KEYS.LIKES, String(DEFAULT_LIKES));
       localStorage.setItem(STORAGE_KEYS.GUESTBOOK, JSON.stringify(INITIAL_GUESTBOOK));
@@ -177,7 +180,7 @@ export function App() {
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-50 text-slate-900">
-      <Header onReset={handleReset} />
+      <Header onReset={handleReset} onOpenTour={() => setShowTour(true)} />
       <GuideBanner />
 
       {/* Main Content Area: Left 45% / Central Data Bridge / Right 55% */}
@@ -208,6 +211,8 @@ export function App() {
           guestbook={guestbook}
         />
       </main>
+
+      {showTour && <TourOverlay isOpen={showTour} onClose={() => setShowTour(false)} />}
     </div>
   );
 }

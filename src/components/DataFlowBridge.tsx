@@ -19,7 +19,10 @@ export function DataFlowBridge({ transmission }: DataFlowBridgeProps) {
       <div className="h-full w-px bg-slate-200/80" />
 
       {/* Horizontal connection bridge aligned with Backend / DB area */}
-      <div className="pointer-events-none absolute bottom-14 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center">
+      <div
+        data-tour="data-bridge"
+        className="pointer-events-none absolute bottom-14 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center"
+      >
         {/* Status Badge: only pops up brightly when active */}
         <div
           className={`mb-2.5 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1 font-mono text-xs font-extrabold shadow-lg transition-all duration-200 ${

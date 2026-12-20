@@ -65,7 +65,10 @@ export function PreviewAndDbPanel({
   return (
     <div className="flex h-full w-[55%] flex-col gap-3 overflow-hidden">
       {/* 1. 실시간 렌더링 미리보기 (브라우저 목업 프레임) */}
-      <div className="flex flex-[1.25] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div
+        data-tour="browser-preview"
+        className="flex flex-[1.25] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      >
         {/* Browser Chrome Header */}
         <div className="flex items-center justify-between border-b border-slate-200 bg-slate-100 px-4 py-2.5">
           <div className="flex items-center gap-2">
@@ -166,7 +169,10 @@ export function PreviewAndDbPanel({
       </div>
 
       {/* 2. 가상 백엔드 DB 현황판 (하단 배치) */}
-      <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div
+        data-tour="db-panel"
+        className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+      >
         <div className="mb-3.5 flex items-center justify-between border-b border-slate-100 pb-3">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
