@@ -189,6 +189,8 @@ Double-click `start.bat` in the project root. It automatically:
   - `codeon_web_booth_likes` — Persists the total likes count.
   - `codeon_web_booth_guestbook` — Persists the array of guestbook entries.
 
+> This system was built with **Google Antigravity** (AI coding assistant).
+
 ---
 ---
 
@@ -381,3 +383,5 @@ npm run dev
 - **`localStorage` 키** (`src/types.ts`에 정의):
   - `codeon_web_booth_likes` — 누적 좋아요 수 저장
   - `codeon_web_booth_guestbook` — 방명록 목록 배열 저장
+
+> 이 시스템은 AI 코딩 어시스턴트 **Google Antigravity**를 통해 제작되었습니다.
