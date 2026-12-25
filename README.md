@@ -24,6 +24,7 @@ Designed for students and visitors at the **CodeOn Career Experience Center (코
 ## 📌 Project Overview
 
 **`career-01-web`** is a single-page interactive simulator where users act as a **Web Developer**:
+- **Korean-Language System (`lang="ko"`)**: The entire application UI—including all screens, buttons, labels, 7-step guided tour, default title, and timestamps (`ko-KR`)—is built in **Korean** for Korean career-experience booth visitors.
 - **Frontend**: Modify theme colors, card border-radius, layout direction, and heading text, and immediately see both the **live CSS/HTML code** and the **rendered browser preview** update.
 - **Backend & API**: Click **Like** or submit a **1-line Guestbook** message to trigger a simulated `POST` API request (`/api/likes`, `/api/guestbook`) with an animated **Data Flow Bridge** packet and `[200 OK]` response badge.
 - **Database**: Watch the **Virtual Backend DB Dashboard** update in real time and persist data in `localStorage`.
@@ -216,6 +217,7 @@ Double-click `start.bat` in the project root. It automatically:
 ## 📌 프로젝트 개요
 
 **`career-01-web`**은 사용자가 직접 **웹 개발자**가 되어 아래 과정을 체험하는 키오스크형 단일 페이지 애플리케이션(SPA)입니다:
+- **한국어 기반 UI 시스템 (`lang="ko"`)**: 시작 화면, 조작 패널, 7단계 가이드 투어, 기본 문구, 시간 표시(`ko-KR`) 등 **전체 시스템 인터페이스와 콘텐츠가 한국어로 제작**되어 있습니다.
 - **Frontend(프론트엔드)**: 테마 색상, 모서리 둥글기, 가로/세로 배치, 제목 텍스트를 바꾸면 **실시간 CSS/HTML 코드**와 **브라우저 미리보기**가 즉시 함께 바뀝니다.
 - **Backend & API(백엔드 통신)**: **좋아요** 버튼이나 **한 줄 방명록**을 전송하면 중앙의 **API 데이터 전송 브리지**를 통해 패킷이 날아가고 `[POST /api/likes 200 OK]`, `[POST /api/guestbook 200 OK]` 응답 배지가 표시됩니다.
 - **Database(데이터베이스)**: 전송된 데이터는 우측 하단 **가상 백엔드 DB 현황판**에 즉시 반영되며 브라우저 `localStorage`에 저장됩니다.
